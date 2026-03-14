@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" 
+        content="default-src 'self' file: data:; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' file:">
+  <title>Photo Sorter</title>
+  <style>
+    /* Prevent FOUC */
+    body { margin: 0; background: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    #root { min-height: 100vh; }
+    .loading-fallback { display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; }
+    .error-fallback { color: #ef4444; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="loading-fallback">
+      <div style="font-size: 48px;">📸</div>
+      <h2>Loading Photo Sorter...</h2>
+    </div>
+  </div>
+  <script src="../build/renderer.js"></script>
+  <script>
+    // Error handling - show any errors that prevent React from loading
+    window.onerror = function(msg, url, lineNo, columnNo, error) {
+      document.getElementById('root').innerHTML = 
+        '<div class="error-fallback"><h2>Error Loading App</h2><pre>' + 
+        msg + '\\n' + (error ? error.stack : '') + '</pre></div>';
+      return false;
+    };
+  </script>
+</body>
+</html>
